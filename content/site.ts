@@ -15,8 +15,8 @@ export const site: SiteConfig = {
     "Biomedical engineer who builds MRI-derived head models of the electric fields that brain stimulation delivers.",
 
   portrait: {
-    src: "/images/portrait-neuromodulation-2026.jpg",
-    alt: "Santiago Osorio Jurado beside his poster on anisotropic conductivity modeling for tDCS in Parkinson's disease at the 2026 NYC Neuromodulation Conference.",
+    src: "/images/portrait-poster-2026.jpg",
+    alt: "Santiago Osorio Jurado pointing to his poster on anisotropic conductivity modeling for tDCS in Parkinson's disease using multidimensional diffusion MRI.",
     width: 1600,
     height: 1333,
   },
