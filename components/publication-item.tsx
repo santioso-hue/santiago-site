@@ -2,6 +2,12 @@ import type { Publication } from "@/content/types";
 import { IconBadge, IconLink } from "./link-pill";
 import { Entry } from "./row";
 
+/** Shown in place of the year for papers not yet published. */
+const UNPUBLISHED_STATUS: Record<string, string> = {
+  submitted: "Submitted",
+  "in-preparation": "In preparation",
+};
+
 /** Keeps a name's initials on the same line as the surname. */
 const unbroken = (name: string) => name.replace(/\. /g, ".\u00a0");
 
@@ -27,7 +33,7 @@ export function PublicationItem({ pub }: { pub: Publication }) {
   return (
     <Entry
       title={pub.title}
-      date={pub.type === "in-preparation" ? "In preparation" : String(pub.year)}
+      date={UNPUBLISHED_STATUS[pub.type ?? ""] ?? String(pub.year)}
     >
       <p className="mt-1 text-[15px] leading-relaxed text-pretty text-fg-muted">
         <Authors pub={pub} />

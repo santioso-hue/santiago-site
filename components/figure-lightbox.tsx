@@ -6,7 +6,7 @@ import Image from "next/image";
 import { X } from "lucide-react";
 
 /**
- * Click-to-enlarge wrapper for detail-page figures. The trigger renders its children
+ * Click-to-enlarge wrapper for figures. The trigger renders its children
  * (the inline figure image); clicking opens the same image full-screen on a dimmed
  * backdrop. Esc, the corner button, or a click anywhere closes it. While open, body
  * scroll is locked, the rest of the page is inert, and focus sits on the close button;
@@ -18,12 +18,15 @@ export function FigureLightbox({
   width,
   height,
   children,
+  className = "block w-full cursor-zoom-in rounded-lg",
 }: {
   src: string;
   alt: string;
   width: number;
   height: number;
   children: React.ReactNode;
+  /** Classes for the trigger button around the inline image. */
+  className?: string;
 }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -62,7 +65,7 @@ export function FigureLightbox({
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`Enlarge figure: ${alt}`}
-        className="block w-full cursor-zoom-in rounded-lg"
+        className={className}
       >
         {children}
       </button>

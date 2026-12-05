@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["/", "/research/hc-tdcs", "/projects/thermal-stimulator"];
+const PAGES = ["/"];
 const WIDTHS = [360, 375, 1280];
 const SCHEMES = ["light", "dark"] as const;
 
@@ -55,7 +55,7 @@ test("content is visible without JavaScript", async ({ browser }) => {
 
 test("symbol links keep their names for screen readers", async ({ page }) => {
   await page.goto("/");
-  for (const name of ["Email", "GitHub", "LinkedIn", "Paper", "Details", "Poster", "Code"]) {
+  for (const name of ["Email", "GitHub", "LinkedIn", "Paper", "Poster", "Code"]) {
     await expect(page.locator("main").getByRole("link", { name, exact: true }).first()).toBeVisible();
   }
 });
@@ -91,19 +91,14 @@ test("repeated sections and tag chips are gone", async ({ page }) => {
   await expect(page.locator("#publications")).toContainText("Transverse polarization");
 });
 
-test("every project has a page and its posters load", async ({ page, request }) => {
+test("research has no detail pages and its posters load", async ({ page, request }) => {
   await page.goto("/");
-  const hrefs = await page.locator('#projects a[href^="/projects/"]').evaluateAll((els) =>
-    els.map((el) => el.getAttribute("href")!),
-  );
-  expect(new Set(hrefs).size).toBe(5);
-  for (const href of new Set(hrefs)) {
-    expect((await request.get(href)).status(), href).toBe(200);
-  }
+  await expect(page.locator("#projects")).toHaveCount(0);
+  await expect(page.locator('main a[href^="/research/"]')).toHaveCount(0);
   const posters = await page.locator('main a[href^="/posters/"]').evaluateAll((els) =>
     els.map((el) => el.getAttribute("href")!),
   );
-  expect(posters.length).toBeGreaterThanOrEqual(4);
+  expect(posters.length).toBeGreaterThanOrEqual(2);
   for (const href of new Set(posters)) {
     expect((await request.get(href)).status(), href).toBe(200);
   }
@@ -125,8 +120,15 @@ test("the Berkeley video loads its player only on click", async ({ page }) => {
 });
 
 test("old pages redirect to their sections", async ({ page }) => {
-  for (const section of ["research", "projects", "publications"]) {
-    await page.goto(`/${section}`);
+  for (const [path, section] of [
+    ["/research", "research"],
+    ["/projects", "research"],
+    ["/projects/worldcup-predictor", "research"],
+    ["/projects/thermal-stimulator", "research"],
+    ["/research/hc-tdcs", "research"],
+    ["/publications", "publications"],
+  ]) {
+    await page.goto(path);
     await expect(page).toHaveURL(new RegExp(`/#${section}$`));
     await expect(page.locator(`#${section}`)).toBeVisible();
   }
@@ -147,8 +149,8 @@ test("anchors land below the nav", async ({ page }) => {
 test("lightbox moves focus in, makes the page inert, and returns focus", async ({
   page,
 }) => {
-  await page.goto("/research/hc-tdcs");
-  const trigger = page.getByRole("button", { name: /^Enlarge figure/ }).first();
+  await page.goto("/");
+  const trigger = page.locator("#research").getByRole("button", { name: /^Enlarge figure/ }).first();
   await trigger.click();
 
   const close = page.getByRole("button", { name: "Close enlarged figure" });
@@ -159,4 +161,20 @@ test("lightbox moves focus in, makes the page inert, and returns focus", async (
   await expect(close).toBeHidden();
   await expect(trigger).toBeFocused();
   expect(await page.locator("body > main").evaluate((el) => (el as HTMLElement).inert)).toBe(false);
+});
+
+test("research opens with the head-model entry", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#research h3").first()).toHaveText(
+    "MRI-derived head models for tDCS studies",
+  );
+});
+
+test("research ends with the capstone and Education comes before Experience", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#research h3").last()).toHaveText(
+    "Thermal stimulator for automated rodent pain testing",
+  );
+  const ids = await page.locator("main section[id]").evaluateAll((els) => els.map((el) => el.id));
+  expect(ids.indexOf("education")).toBeLessThan(ids.indexOf("experience"));
 });

@@ -8,11 +8,11 @@ export const site: SiteConfig = {
   name: "Santiago Osorio Jurado",
   // Canonical production URL (used for Open Graph / canonical metadata).
   url: "https://santiagoosoriojurado.vercel.app",
-  title: "Biomedical engineer. Neural engineering and neuromodulation.",
+  title: "Biomedical engineer. Computational modeling of brain stimulation.",
   email: "santiagojurado15@hotmail.com",
 
   description:
-    "Biomedical engineer working on neural stimulation and computational imaging.",
+    "Biomedical engineer who builds MRI-derived head models of the electric fields that brain stimulation delivers.",
 
   portrait: {
     src: "/images/portrait-neuromodulation-2026.jpg",
@@ -28,13 +28,18 @@ export const site: SiteConfig = {
       href: "https://www.linkedin.com/in/santiago-osorio-302552220/",
       icon: "linkedin",
     },
+    {
+      label: "Google Scholar",
+      href: "https://scholar.google.com/citations?user=fClZOJ4AAAAJ",
+      icon: "scholar",
+    },
   ],
 
   nav: [
     { label: "Research", href: "/#research", onPhone: true },
     { label: "Publications", href: "/#publications", onPhone: true },
+    { label: "Education", href: "/#education" },
     { label: "Experience", href: "/#experience" },
-    { label: "Projects", href: "/#projects" },
   ],
 
   cvHref: "/Santiago-Osorio-Jurado-CV-2026-11.pdf",

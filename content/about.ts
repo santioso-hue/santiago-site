@@ -3,10 +3,10 @@ import type { AboutContent } from "./types";
 /** Long-form bio, education, trajectory, interests, and honors for the home page. */
 export const about: AboutContent = {
   currently:
-    "a research engineer in [Dr. Marom Bikson's lab](https://www.neuralengr.org/bikson) and applying to PhD programs for Fall 2027",
+    "a research engineer in [Dr. Marom Bikson's lab](https://www.neuralengr.org/bikson), building MRI-derived head models of the tDCS electric field to analyze how participants respond in studies, and applying to PhD programs for Fall 2027",
 
   previously:
-    "at [KTH Royal Institute of Technology](https://www.kth.se/en), developing tDCS computational models for Parkinson's and writing my [first-author paper](https://doi.org/10.3389/fnhum.2026.1972676), now published in Frontiers in Human Neuroscience, and finishing my B.E. in Biomedical Engineering at [CCNY](https://www.ccny.cuny.edu/)",
+    "at [KTH Royal Institute of Technology](https://www.kth.se/en), building tDCS head models from diffusion MRI for Parkinson's disease (now my [first-author paper](https://doi.org/10.3389/fnhum.2026.1972676) in Frontiers in Human Neuroscience), and before that finishing my B.E. in Biomedical Engineering at [CCNY](https://www.ccny.cuny.edu/)",
 
   photo: {
     src: "/images/graduation.jpg",
@@ -122,7 +122,7 @@ export const about: AboutContent = {
       role: "Chapter Officer (Secretary)",
       org: "Tau Beta Pi Engineering Honor Society, New York Eta",
       logo: { src: "/logos/tau-beta-pi-mark.png", alt: "Tau Beta Pi", lightInDark: true },
-      points: ["Top eighth of juniors."],
+      points: [],
     },
   ],
 

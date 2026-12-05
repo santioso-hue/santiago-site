@@ -1,6 +1,5 @@
 import { Closing, Education, Experience, Leadership } from "@/components/about-body";
 import { Hero } from "@/components/hero";
-import { ProjectList } from "@/components/project-list";
 import { PublicationList } from "@/components/publication-list";
 import { ResearchList } from "@/components/research-list";
 import { Section } from "@/components/row";
@@ -15,14 +14,11 @@ export default function Home() {
       <Section id="publications" title="Publications">
         <PublicationList />
       </Section>
-      <Section id="experience" title="Experience">
-        <Experience />
-      </Section>
-      <Section id="projects" title="Projects">
-        <ProjectList />
-      </Section>
       <Section id="education" title="Education and honors">
         <Education />
+      </Section>
+      <Section id="experience" title="Experience">
+        <Experience />
       </Section>
       <Section id="leadership" title="Leadership and service">
         <Leadership />

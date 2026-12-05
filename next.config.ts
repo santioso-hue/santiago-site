@@ -10,7 +10,11 @@ const nextConfig: NextConfig = {
     return [
       { source: "/about", destination: "/", permanent: true },
       { source: "/research", destination: "/#research", permanent: true },
-      { source: "/projects", destination: "/#projects", permanent: true },
+      { source: "/projects", destination: "/#research", permanent: true },
+      // Projects merged into Research.
+      { source: "/projects/:id", destination: "/#research", permanent: true },
+      // Research detail pages were retired. Each entry is now its row on the home page.
+      { source: "/research/:id", destination: "/#research", permanent: true },
       { source: "/publications", destination: "/#publications", permanent: true },
       {
         source: "/Santiago-Osorio-Jurado-CV.pdf",

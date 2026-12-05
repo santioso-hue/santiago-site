@@ -17,7 +17,7 @@ export const publications: Publication[] = [
     ],
     title:
       "Anisotropic conductivity modeling for tDCS in Parkinson's disease using multidimensional diffusion MRI",
-    venue: "Frontiers in Human Neuroscience, 20, 1972676",
+    venue: "Frontiers in Human Neuroscience, 20, Article 1972676",
     year: 2026,
     type: "journal",
     doi: "10.3389/fnhum.2026.1972676",
@@ -49,27 +49,34 @@ export const publications: Publication[] = [
       { name: "M. Bikson" },
     ],
     title: "High-Capacity transcranial Direct Current Stimulation (HC-tDCS)",
-    venue: "Brain Stimulation, Article 103233",
+    venue: "Brain Stimulation, 19(6), Article 103233",
     year: 2026,
     type: "journal",
     doi: "10.1016/j.brs.2026.103233",
   },
 ];
 
-/** Manuscripts in preparation, listed apart from published work. */
-export const inPreparation: Publication[] = [
+/** Manuscripts submitted or in preparation, listed after published work. */
+export const unpublished: Publication[] = [
   {
-    id: "tp-review",
+    id: "fnirs-dose",
     authors: [
+      { name: "J. Mo†" },
+      { name: "Y. Abdalla†" },
+      { name: "M. FallahRad" },
+      { name: "M. Belali Koochesfahani" },
+      { name: "K. Donnery" },
       { name: "S. Osorio Jurado", isMe: true },
-      { name: "B. Wang" },
       { name: "M. Bikson" },
     ],
-    title: "Transverse polarization in neuromodulation",
+    title:
+      "Hemodynamic responses measured with fNIRS scale with transcranial direct current stimulation intensity up to 6 mA",
     summary:
-      "A review of transverse polarization: the change in electrical charge across a neuron's diameter rather than along its length, which cable models neglect.",
+      "I simulated the brain electric field at 2, 4, and 6 mA with an MRI-derived head model for this fNIRS study of hemodynamic responses in 14 adults.",
+    venue: "Submitted to Brain Stimulation. †Equal contribution. bioRxiv preprint",
     year: 2026,
-    type: "in-preparation",
+    type: "preprint",
+    doi: "10.64898/2026.11.27.767075",
   },
   {
     id: "msa-cerebellar-trial",
@@ -86,10 +93,23 @@ export const inPreparation: Publication[] = [
       { name: "J. W. Cho" },
     ],
     title:
-      "Home-based cerebellar transcranial direct current stimulation for cerebellar variant of multiple system atrophy: A randomized controlled trial",
+      "Home-based cerebellar transcranial direct current stimulation for cerebellar variant of multiple system atrophy",
     summary:
-      "I build each participant's head model to test whether the electric field in the cerebellum relates to improvement.",
-    venue: "†Equal contribution",
+      "I built head models for 13 patients to test whether the electric field in the cerebellum related to improvement.",
+    venue: "Submitted to npj Parkinson's Disease. †Equal contribution",
+    year: 2026,
+    type: "submitted",
+  },
+  {
+    id: "tp-review",
+    authors: [
+      { name: "S. Osorio Jurado", isMe: true },
+      { name: "B. Wang" },
+      { name: "M. Bikson" },
+    ],
+    title: "Transverse polarization in neuromodulation",
+    summary:
+      "A review of transverse polarization: the change in electrical charge across a neuron's diameter rather than along its length, which cable models neglect.",
     year: 2026,
     type: "in-preparation",
   },

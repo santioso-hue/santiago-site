@@ -67,11 +67,7 @@ export interface ResearchLink {
   href: string;
   /** Shorter label for the pill on home-page rows, when `label` is long. */
   short?: string;
-  /**
-   * One-line plain-language description, shown after the label on detail pages
-   * (e.g. "MUSC Brain Stimulation Lab, 6 mA tDCS for depression").
-   * Rows ignore it.
-   */
+  /** Optional citation or context for the link (e.g. "Donnery et al., 2026, Brain Stimulation"). */
   note?: string;
 }
 
@@ -91,63 +87,14 @@ export interface ResearchEntry {
   tags: string[];
   /** Optional small institution logo, shown above the title. */
   logo?: Logo;
-  /**
-   * Optional abstract, shown at the top of the detail page. Verbatim from the
-   * paper; one string per paragraph.
-   */
-  abstract?: string[];
-  /** Optional figures, shown on the detail page each with its caption. */
-  figures?: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-    caption: string;
-    /**
-     * 1-based abstract paragraph this figure follows, interleaving it with the
-     * text. Figures without it render in a block after all prose (the default).
-     */
-    afterParagraph?: number;
-  }[];
-  /**
-   * Optional standalone visual for the row thumbnail: a transparent render that
-   * reads on its own, without a caption or surrounding figure.
-   */
+  /** Optional image for the row (a render, figure, or diagram). Opens full size on click. */
   visual?: { src: string; alt: string; width: number; height: number };
-  /**
-   * Optional photograph for the row, in the same slot `visual` uses for transparent
-   * renders. Set one or the other.
-   */
+  /** Optional photograph for the row, in the same slot as `visual`. Set one or the other. */
   photo?: { src: string; alt: string; width: number; height: number };
-  /**
-   * Set when the entry has enough material to warrant its own page. Only then does
-   * the title link to /research/<id>; otherwise the row stands on its own.
-   */
-  detailPage?: boolean;
   /** Optional outbound links (paper, code, poster). */
   links?: ResearchLink[];
-  /** Optional presentation video (lazy, click-to-play), shown on the row and detail page. */
+  /** Optional presentation video (lazy, click-to-play), shown on the row. */
   video?: { youtubeId: string; title: string };
-  /**
-   * Optional extra paragraphs shown only on the entry's detail page, after the
-   * description. Supports the same inline `[label](href)` and `*emphasis*` markup.
-   */
-  body?: string[];
-}
-
-export interface ProjectEntry {
-  id: string;
-  title: string;
-  period?: string;
-  affiliation?: string;
-  description: string;
-  tags: string[];
-  /** Optional cover figure, shown 16:9 (object-contain). */
-  /** Figure at its natural aspect, on the home-page gallery and the project's page. */
-  image: { src: string; alt: string; width: number; height: number };
-  /** The full description for the project's page; falls back to `description`. */
-  body?: string[];
-  links?: ResearchLink[];
 }
 
 export interface Author {
@@ -160,6 +107,7 @@ export type PublicationType =
   | "journal"
   | "conference"
   | "preprint"
+  | "submitted"
   | "in-preparation"
   | "poster"
   | "talk"

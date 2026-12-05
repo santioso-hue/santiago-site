@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { ResearchLink } from "@/content/types";
 import { IconLink } from "./link-pill";
 import { richText } from "./rich-text";
@@ -22,13 +21,10 @@ export function CardBody({
   entry,
   media,
   wideMedia = false,
-  titleHref,
 }: {
   entry: CardBodyEntry;
   media: React.ReactNode;
   wideMedia?: boolean;
-  /** When set, the title and a Details pill link here (the entry's detail page). */
-  titleHref?: string;
 }) {
   return (
     <Entry
@@ -36,18 +32,7 @@ export function CardBody({
       wideMedia={wideMedia}
       date={entry.period}
       org={entry.affiliation}
-      title={
-        titleHref ? (
-          <Link
-            href={titleHref}
-            className="underline-offset-4 transition-colors hover:text-accent hover:underline"
-          >
-            {entry.title}
-          </Link>
-        ) : (
-          entry.title
-        )
-      }
+      title={entry.title}
     >
       <p className="mt-2 leading-relaxed text-fg-muted">
         {richText(entry.summary ?? entry.description)}
@@ -59,11 +44,6 @@ export function CardBody({
             <IconLink href={link.href} label={link.short ?? link.label} />
           </li>
         ))}
-        {titleHref ? (
-          <li>
-            <IconLink href={titleHref} label="Details" />
-          </li>
-        ) : null}
       </ul>
     </Entry>
   );
